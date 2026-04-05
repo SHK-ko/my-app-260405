@@ -1,14 +1,289 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+  <title>로또 번호 추천기</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg-start: #f8fafc;
+      --bg-end: #e2e8f0;
+      --text: #0f172a;
+      --card-bg: rgba(255,255,255,0.78);
+      --card-border: rgba(15,23,42,0.08);
+      --desc: #475569;
+      --button-text: #ffffff;
+      --shadow: rgba(15, 23, 42, 0.16);
+      --set-label: #334155;
+      --plus: #64748b;
+    }
+
+    body.dark {
+      --bg-start: #0f172a;
+      --bg-end: #1e293b;
+      --text: #ffffff;
+      --card-bg: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.12);
+      --desc: #cbd5e1;
+      --button-text: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.35);
+      --set-label: #f8fafc;
+      --plus: #cbd5e1;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 40px 28px;
+      box-shadow: 0 20px 50px var(--shadow);
+      text-align: center;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .mode-toggle {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+    }
+
+    h1 { margin: 0 0 12px; font-size: 2.2rem; }
+
+    .desc {
+      margin: 0 0 28px;
+      color: var(--desc);
+    }
+
+    .generate-btn {
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: var(--button-text);
+      padding: 16px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-bottom: 30px;
+      box-shadow: 0 12px 26px rgba(239, 68, 68, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .generate-btn:hover,
+    .mode-toggle:hover {
+      transform: translateY(-2px);
+    }
+
+    .set {
+      margin-bottom: 24px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .set-label {
+      font-weight: 700;
+      color: var(--set-label);
+      margin-bottom: 10px;
+    }
+
+    .numbers {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .ball {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #111;
+      position: relative;
+      box-shadow:
+        inset -6px -8px 10px rgba(0, 0, 0, 0.18),
+        inset 6px 8px 10px rgba(255, 255, 255, 0.38),
+        0 8px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .ball::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 11px;
+      width: 16px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      transform: rotate(-18deg);
+    }
+
+    .bonus {
+      border: 3px solid rgba(255,255,255,0.9);
+      transform: scale(1.06);
+    }
+
+    .plus-sign {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--plus);
+      margin: 0 2px;
+    }
+
+    .range-1-10 { background: #facc15; }
+    .range-11-20 { background: #60a5fa; }
+    .range-21-30 { background: #f87171; }
+    .range-31-40 { background: #94a3b8; }
+    .range-41-45 { background: #86efac; }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 28px 16px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .ball {
+        width: 48px;
+        height: 48px;
+        font-size: 0.95rem;
+      }
+
+      .plus-sign {
+        font-size: 1.4rem;
+      }
+
+      .generate-btn {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
-<body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+<body class="dark">
+  <div class="container">
+    <div class="topbar">
+      <button class="mode-toggle" id="modeToggle">☀️ 화이트 모드</button>
+    </div>
+
+    <h1>🎱 로또 번호 + 보너스 추천</h1>
+    <p class="desc">버튼을 누르면 5게임과 보너스 번호가 함께 생성됩니다.</p>
+    <button class="generate-btn" onclick="generateSets()">번호 생성</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const body = document.body;
+    const modeToggle = document.getElementById('modeToggle');
+
+    modeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      if (body.classList.contains('dark')) {
+        modeToggle.textContent = '☀️ 화이트 모드';
+      } else {
+        modeToggle.textContent = '🌙 다크 모드';
+      }
+    });
+
+    function getBallClass(n) {
+      if (n <= 10) return 'range-1-10';
+      if (n <= 20) return 'range-11-20';
+      if (n <= 30) return 'range-21-30';
+      if (n <= 40) return 'range-31-40';
+      return 'range-41-45';
+    }
+
+    function generateOne() {
+      const set = new Set();
+      while (set.size < 6) {
+        set.add(Math.floor(Math.random() * 45) + 1);
+      }
+      const numbers = Array.from(set).sort((a, b) => a - b);
+
+      let bonus;
+      do {
+        bonus = Math.floor(Math.random() * 45) + 1;
+      } while (set.has(bonus));
+
+      return { numbers, bonus };
+    }
+
+    function createBall(number, isBonus = false) {
+      const ball = document.createElement('div');
+      ball.className = `ball ${getBallClass(number)}${isBonus ? ' bonus' : ''}`;
+      ball.textContent = number;
+      return ball;
+    }
+
+    function generateSets() {
+      const container = document.getElementById('result');
+      container.innerHTML = '';
+
+      for (let i = 0; i < 5; i++) {
+        const { numbers, bonus } = generateOne();
+
+        const setDiv = document.createElement('div');
+        setDiv.className = 'set';
+
+        const label = document.createElement('div');
+        label.className = 'set-label';
+        label.textContent = `${i + 1}세트`;
+
+        const numsDiv = document.createElement('div');
+        numsDiv.className = 'numbers';
+
+        numbers.forEach(n => {
+          numsDiv.appendChild(createBall(n));
+        });
+
+        const plusSign = document.createElement('span');
+        plusSign.className = 'plus-sign';
+        plusSign.textContent = '+';
+        numsDiv.appendChild(plusSign);
+        numsDiv.appendChild(createBall(bonus, true));
+
+        setDiv.appendChild(label);
+        setDiv.appendChild(numsDiv);
+        container.appendChild(setDiv);
+      }
+    }
+  </script>
 </body>
 </html>
+
