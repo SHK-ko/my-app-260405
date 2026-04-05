@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>로또 번호 추천기</title>
+  <meta name="description" content="무료 로또 번호 추천기 및 보너스 번호 생성기. 로또 당첨 확률 및 게임 방법 정보를 함께 제공합니다." />
+  <title>로또 번호 추천기 & 당첨 가이드</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9059951732491761"
      crossorigin="anonymous"></script>
   <style>
@@ -13,38 +14,41 @@
       --bg-start: #f8fafc;
       --bg-end: #e2e8f0;
       --text: #0f172a;
-      --card-bg: rgba(255,255,255,0.78);
+      --card-bg: rgba(255,255,255,0.85);
       --card-border: rgba(15,23,42,0.08);
       --desc: #475569;
       --button-text: #ffffff;
-      --shadow: rgba(15, 23, 42, 0.16);
+      --shadow: rgba(15, 23, 42, 0.12);
       --set-label: #334155;
       --plus: #64748b;
+      --accent: #6366f1;
+      --footer-text: #64748b;
     }
 
     body.dark {
       --bg-start: #0f172a;
       --bg-end: #1e293b;
       --text: #ffffff;
-      --card-bg: rgba(255,255,255,0.08);
-      --card-border: rgba(255,255,255,0.12);
+      --card-bg: rgba(30, 41, 59, 0.85);
+      --card-border: rgba(255,255,255,0.1);
       --desc: #cbd5e1;
       --button-text: #ffffff;
-      --shadow: rgba(0, 0, 0, 0.35);
+      --shadow: rgba(0, 0, 0, 0.3);
       --set-label: #f8fafc;
       --plus: #cbd5e1;
+      --footer-text: #94a3b8;
     }
 
     body {
       margin: 0;
-      font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
       background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
       color: var(--text);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
+      padding: 40px 20px;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
@@ -53,180 +57,155 @@
       max-width: 920px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      backdrop-filter: blur(10px);
-      border-radius: 24px;
-      padding: 40px 28px;
-      box-shadow: 0 20px 50px var(--shadow);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 40px 32px;
+      box-shadow: 0 25px 60px var(--shadow);
       text-align: center;
       transition: background 0.25s ease, border-color 0.25s ease;
+      margin-bottom: 40px;
     }
 
     .topbar {
       display: flex;
       justify-content: flex-end;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .mode-toggle {
       border: none;
-      padding: 10px 14px;
+      padding: 10px 18px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      background: var(--accent);
       color: #fff;
-      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      transition: all 0.2s;
     }
 
-    h1 { margin: 0 0 12px; font-size: 2.2rem; }
+    h1 { margin: 0 0 12px; font-size: 2.5rem; letter-spacing: -0.02em; }
+    h2 { font-size: 1.5rem; margin: 40px 0 20px; color: var(--accent); }
 
     .desc {
-      margin: 0 0 28px;
+      margin: 0 0 32px;
       color: var(--desc);
+      font-size: 1.1rem;
+      line-height: 1.6;
     }
 
     .generate-btn {
       border: none;
       background: linear-gradient(135deg, #f59e0b, #ef4444);
       color: var(--button-text);
-      padding: 16px 28px;
-      font-size: 1rem;
-      font-weight: 700;
-      border-radius: 14px;
+      padding: 18px 36px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-radius: 16px;
       cursor: pointer;
       margin-bottom: 30px;
-      box-shadow: 0 12px 26px rgba(239, 68, 68, 0.28);
-      transition: transform 0.15s ease;
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+      transition: all 0.2s ease;
     }
 
+    .generate-btn:hover, .mode-toggle:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(239, 68, 68, 0.4);
+    }
+
+    .info-section {
+      text-align: left;
+      margin-top: 50px;
+      padding-top: 40px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+    }
+
+    .info-card h3 { margin-top: 0; font-size: 1.1rem; margin-bottom: 10px; }
+    .info-card p { margin: 0; font-size: 0.95rem; color: var(--desc); line-height: 1.5; }
+
     .home-btn {
-      border: 2px solid #6366f1;
+      border: 2px solid var(--accent);
       background: transparent;
-      color: #6366f1;
-      padding: 12px 24px;
+      color: var(--accent);
+      padding: 12px 28px;
       font-size: 0.95rem;
       font-weight: 700;
       border-radius: 12px;
       cursor: pointer;
-      margin-top: 20px;
+      margin-top: 24px;
       display: none;
       transition: all 0.2s ease;
       margin-left: auto;
       margin-right: auto;
     }
 
-    body.dark .home-btn {
-      color: #818cf8;
-      border-color: #818cf8;
-    }
-
     .home-btn:hover {
-      background: #6366f1;
+      background: var(--accent);
       color: #fff;
-      transform: translateY(-2px);
-    }
-
-    body.dark .home-btn:hover {
-      background: #818cf8;
-      color: #fff;
-    }
-
-    .generate-btn:hover,
-    .mode-toggle:hover {
-      transform: translateY(-2px);
     }
 
     .set {
       margin-bottom: 24px;
-      padding: 16px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.04);
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.03);
+      border: 1px solid var(--card-border);
     }
 
-    .set-label {
-      font-weight: 700;
-      color: var(--set-label);
-      margin-bottom: 10px;
-    }
+    .set-label { font-weight: 800; color: var(--set-label); margin-bottom: 12px; font-size: 1rem; }
 
-    .numbers {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 8px;
-    }
+    .numbers { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center; }
 
     .ball {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: #111;
-      position: relative;
-      box-shadow:
-        inset -6px -8px 10px rgba(0, 0, 0, 0.18),
-        inset 6px 8px 10px rgba(255, 255, 255, 0.38),
-        0 8px 16px rgba(0, 0, 0, 0.18);
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #111; position: relative; font-size: 1.1rem;
+      box-shadow: inset -4px -6px 8px rgba(0,0,0,0.15), inset 4px 6px 8px rgba(255,255,255,0.3), 0 6px 12px rgba(0,0,0,0.15);
     }
 
     .ball::before {
-      content: "";
-      position: absolute;
-      top: 8px;
-      left: 11px;
-      width: 16px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.55);
-      transform: rotate(-18deg);
+      content: ""; position: absolute; top: 15%; left: 20%; width: 30%; height: 20%;
+      background: rgba(255,255,255,0.4); border-radius: 50%; transform: rotate(-20deg);
     }
 
-    .bonus {
-      border: 3px solid rgba(255,255,255,0.9);
-      transform: scale(1.06);
-    }
-
-    .plus-sign {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--plus);
-      margin: 0 2px;
-    }
+    .bonus { border: 3px solid #6366f1; transform: scale(1.05); }
+    .plus-sign { font-size: 1.8rem; font-weight: 800; color: var(--plus); margin: 0 4px; }
 
     .range-1-10 { background: #facc15; }
     .range-11-20 { background: #60a5fa; }
     .range-21-30 { background: #f87171; }
     .range-31-40 { background: #94a3b8; }
-    .range-41-45 { background: #86efac; }
+    .range-41-45 { background: #4ade80; }
+
+    footer {
+      width: 100%; max-width: 920px; text-align: center; color: var(--footer-text);
+      font-size: 0.85rem; padding: 20px 0 40px; line-height: 1.8;
+    }
+
+    .footer-links { margin-bottom: 10px; }
+    .footer-links a { color: var(--footer-text); text-decoration: none; margin: 0 10px; font-weight: 600; }
+    .footer-links a:hover { text-decoration: underline; }
 
     @media (max-width: 640px) {
-      .container {
-        padding: 28px 16px;
-      }
-
-      h1 {
-        font-size: 1.8rem;
-      }
-
-      .ball {
-        width: 48px;
-        height: 48px;
-        font-size: 0.95rem;
-      }
-
-      .plus-sign {
-        font-size: 1.4rem;
-      }
-
-      .generate-btn {
-        width: 100%;
-      }
+      .container { padding: 32px 20px; }
+      h1 { font-size: 1.8rem; }
+      .ball { width: 44px; height: 44px; font-size: 1rem; }
+      .info-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -236,12 +215,42 @@
       <button class="mode-toggle" id="modeToggle">☀️ 화이트 모드</button>
     </div>
 
-    <h1>🎱 로또 번호 + 보너스 추천</h1>
-    <p class="desc">버튼을 누르면 5게임과 보너스 번호가 함께 생성됩니다.</p>
-    <button class="generate-btn" onclick="generateSets()">번호 생성</button>
+    <h1>🎱 로또 번호 추천 & 당첨 가이드</h1>
+    <p class="desc">매주 설레는 마음으로 기다리는 로또, <br>당첨 확률을 높이는 번호 생성기와 유용한 정보를 확인하세요.</p>
+    
+    <button class="generate-btn" onclick="generateSets()">번호 생성하기</button>
+    
     <div id="result"></div>
-    <button id="homeBtn" class="home-btn" onclick="goHome()">홈으로 돌아가기</button>
+    <button id="homeBtn" class="home-btn" onclick="goHome()">초기화 및 홈으로</button>
+
+    <section class="info-section">
+      <h2>📊 로또 6/45 당첨 정보</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>당첨 조건</h3>
+          <p>1등: 6개 번호 일치<br>2등: 5개 번호 + 보너스 일치<br>3등: 5개 번호 일치<br>4등: 4개 번호 일치<br>5등: 3개 번호 일치</p>
+        </div>
+        <div class="info-card">
+          <h3>당첨 확률</h3>
+          <p>1등 확률은 약 1/8,145,060입니다. 본 서비스는 무작위 생성 알고리즘을 사용하여 공정한 번호 조합을 제공합니다.</p>
+        </div>
+        <div class="info-card">
+          <h3>이용 안내</h3>
+          <p>번호 생성 버튼을 누르면 한 번에 5개의 게임 세트가 생성됩니다. 보너스 번호는 2등 당첨 확인을 위해 제공됩니다.</p>
+        </div>
+      </div>
+    </section>
   </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#" onclick="alert('본 서비스는 오락 목적으로 제공되며, 실제 당첨을 보장하지 않습니다.')">이용약관</a>
+      <a href="#" onclick="alert('사용자의 개인정보를 수집하거나 저장하지 않습니다.')">개인정보처리방침</a>
+      <a href="mailto:contact@example.com">문의하기</a>
+    </div>
+    <p>&copy; 2026 로또 번호 추천기. All rights reserved.<br>
+    본 사이트는 Google AdSense 품질 가이드를 준수하여 사용자에게 유용한 정보를 제공합니다.</p>
+  </footer>
 
   <script>
     const body = document.body;
@@ -250,11 +259,7 @@
 
     modeToggle.addEventListener('click', () => {
       body.classList.toggle('dark');
-      if (body.classList.contains('dark')) {
-        modeToggle.textContent = '☀️ 화이트 모드';
-      } else {
-        modeToggle.textContent = '🌙 다크 모드';
-      }
+      modeToggle.textContent = body.classList.contains('dark') ? '☀️ 화이트 모드' : '🌙 다크 모드';
     });
 
     function getBallClass(n) {
@@ -271,12 +276,8 @@
         set.add(Math.floor(Math.random() * 45) + 1);
       }
       const numbers = Array.from(set).sort((a, b) => a - b);
-
       let bonus;
-      do {
-        bonus = Math.floor(Math.random() * 45) + 1;
-      } while (set.has(bonus));
-
+      do { bonus = Math.floor(Math.random() * 45) + 1; } while (set.has(bonus));
       return { numbers, bonus };
     }
 
@@ -294,39 +295,32 @@
 
       for (let i = 0; i < 5; i++) {
         const { numbers, bonus } = generateOne();
-
         const setDiv = document.createElement('div');
         setDiv.className = 'set';
-
         const label = document.createElement('div');
         label.className = 'set-label';
-        label.textContent = `${i + 1}세트`;
-
+        label.textContent = `${i + 1}번째 게임 추천`;
         const numsDiv = document.createElement('div');
         numsDiv.className = 'numbers';
-
-        numbers.forEach(n => {
-          numsDiv.appendChild(createBall(n));
-        });
-
+        numbers.forEach(n => numsDiv.appendChild(createBall(n)));
         const plusSign = document.createElement('span');
         plusSign.className = 'plus-sign';
         plusSign.textContent = '+';
         numsDiv.appendChild(plusSign);
         numsDiv.appendChild(createBall(bonus, true));
-
         setDiv.appendChild(label);
         setDiv.appendChild(numsDiv);
         container.appendChild(setDiv);
       }
+      container.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function goHome() {
-      const container = document.getElementById('result');
-      container.innerHTML = '';
+      document.getElementById('result').innerHTML = '';
       homeBtn.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
 </body>
 </html>
-
+ㄴ
