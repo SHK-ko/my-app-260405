@@ -98,6 +98,38 @@
       transition: transform 0.15s ease;
     }
 
+    .home-btn {
+      border: 2px solid #6366f1;
+      background: transparent;
+      color: #6366f1;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 20px;
+      display: none;
+      transition: all 0.2s ease;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    body.dark .home-btn {
+      color: #818cf8;
+      border-color: #818cf8;
+    }
+
+    .home-btn:hover {
+      background: #6366f1;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    body.dark .home-btn:hover {
+      background: #818cf8;
+      color: #fff;
+    }
+
     .generate-btn:hover,
     .mode-toggle:hover {
       transform: translateY(-2px);
@@ -206,11 +238,13 @@
     <p class="desc">버튼을 누르면 5게임과 보너스 번호가 함께 생성됩니다.</p>
     <button class="generate-btn" onclick="generateSets()">번호 생성</button>
     <div id="result"></div>
+    <button id="homeBtn" class="home-btn" onclick="goHome()">홈으로 돌아가기</button>
   </div>
 
   <script>
     const body = document.body;
     const modeToggle = document.getElementById('modeToggle');
+    const homeBtn = document.getElementById('homeBtn');
 
     modeToggle.addEventListener('click', () => {
       body.classList.toggle('dark');
@@ -254,6 +288,7 @@
     function generateSets() {
       const container = document.getElementById('result');
       container.innerHTML = '';
+      homeBtn.style.display = 'block';
 
       for (let i = 0; i < 5; i++) {
         const { numbers, bonus } = generateOne();
@@ -282,6 +317,12 @@
         setDiv.appendChild(numsDiv);
         container.appendChild(setDiv);
       }
+    }
+
+    function goHome() {
+      const container = document.getElementById('result');
+      container.innerHTML = '';
+      homeBtn.style.display = 'none';
     }
   </script>
 </body>
